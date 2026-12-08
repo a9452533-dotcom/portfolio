@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="影音行銷企劃、影片剪輯與社群影音創作者的個人作品集。">
+  <meta name="theme-color" content="#fbfcfe">
+  <title>影音行銷與視覺創作者｜你的名字</title>
+  <style>
+    /* ===== 01. 全站色彩：可在這裡調整配色 ===== */
+    /* 預設明亮風格；深色模式仍可由右上角切換。 */
+    :root {
+      color-scheme: light;
+      --bg: #fbfcfe; --surface: #ffffff; --surface-2: #edf4f8;
+      --text: #172c40; --muted: #4b6375; --accent: #176c83;
+      --on-accent: #ffffff; --line: #dce6ed;
+      --shadow: 0 12px 36px #234b7010;
+      --hero-bg: linear-gradient(120deg, #ffffff 10%, #eef8fb 68%, #e4f5ef 100%);
+      --art-bg: linear-gradient(145deg, #e6f3fa, #f5fbff 50%, #dbf1e8);
+      --glow: #8cc8d833; --section-alt: #f3f8fb;
+      --radius: 20px; --width: 1120px; --header: 72px;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #111b24; --surface: #192733; --surface-2: #223744;
+      --text: #f2f7fa; --muted: #b5c9d4; --accent: #8ed6d2;
+      --on-accent: #102b32; --line: #364b59; --shadow: 0 18px 60px #0003;
+      --hero-bg: linear-gradient(120deg, #111b24, #1a3541);
+      --art-bg: linear-gradient(145deg, #244654, #1a303d);
+      --glow: #6fc9ce20; --section-alt: #16232e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 20px); }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; line-height: 1.75; }
+    body, button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    img { display: block; width: 100%; }
+    h1,h2,h3,p { margin: 0; }
+    h1,h2,h3 { line-height: 1.25; }
+    h1 { font-size: clamp(2.6rem, 7vw, 5.5rem); letter-spacing: -.055em; }
+    h2 { font-size: clamp(1.85rem, 4vw, 3rem); letter-spacing: -.035em; }
+    h3 { font-size: 1.25rem; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    .container { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+    .section { padding-block: 88px; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .eyebrow { color: var(--accent); font-size: .75rem; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
+    .muted { color: var(--muted); }
+    .section-heading { margin-bottom: 32px; display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+    .section-heading > p { max-width: 430px; color: var(--muted); }
+    .skip { position: fixed; top: -100px; left: 16px; z-index: 99; background: var(--accent); color: var(--on-accent); padding: 10px 16px; border-radius: 8px; }
+    .skip:focus { top: 8px; }
+    /* ===== 02. 導覽列與按鈕 ===== */
+    .header { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+    .nav { min-height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .04em; }
+    .brand-mark { width: 35px; height: 35px; border: 1px solid var(--accent); border-radius: 10px; display: grid; place-items: center; color: var(--accent); font-size: .85rem; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .nav-actions { display: flex; gap: 8px; }
+    .icon-btn { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); }
+    .icon-btn:hover { border-color: var(--accent); }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .menu-btn { display: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 23px; min-height: 48px; border: 1px solid var(--line); border-radius: 12px; font-weight: 700; transition: transform .2s, border-color .2s; }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .btn-secondary { background: var(--surface); }
+    .text-link { color: var(--accent); font-size: .9rem; font-weight: 700; }
+    .text-link:hover { text-decoration: underline; }
+    /* ===== 03. 首頁 Banner ===== */
+    .hero { position: relative; overflow: hidden; padding-block: clamp(76px, 12vw, 148px); background: var(--hero-bg); border-bottom: 1px solid var(--line); }
+    .hero::before { content: ""; position: absolute; width: 600px; height: 600px; top: -300px; right: -170px; background: radial-gradient(circle, var(--glow), transparent 70%); pointer-events: none; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0, .75fr); align-items: center; gap: 56px; }
+    .hero h1 span { color: var(--accent); display: block; }
+    .hero .intro { max-width: 630px; color: var(--muted); margin-top: 25px; font-size: 1.08rem; }
+    .hero-name { margin-top: 17px; font-size: 1rem; font-weight: 650; letter-spacing: .08em; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-art { border: 1px solid var(--line); background: var(--surface); padding: 12px; border-radius: 24px; box-shadow: var(--shadow); transform: rotate(1deg); }
+    .hero-art-inner { border: 1px solid var(--line); border-radius: 15px; min-height: 310px; aspect-ratio: 1 / 1; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; background: var(--art-bg); }
+    .art-top, .art-bottom { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .72rem; letter-spacing: .12em; }
+    .art-icon { width: 100%; height: auto; max-height: 165px; color: var(--accent); }
+    .art-title { font-size: clamp(1.5rem,3vw,2.3rem); line-height: 1.1; font-weight: 800; letter-spacing: -.05em; }
+    .art-bottom { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+    /* ===== 04. 關於我與技能 ===== */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+    .panel h3 { margin-bottom: 16px; }
+    .panel p + p { margin-top: 14px; }
+    .skills { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 24px; }
+    .skill { padding: 12px; border: 1px solid var(--line); border-radius: 10px; font-size: .92rem; }
+    .skill span { color: var(--accent); margin-right: 7px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font-size: .77rem; border-radius: 99px; padding: 4px 11px; }
+    /* ===== 05. 影音作品：16:9 比例、不超出手機螢幕 ===== */
+    .video-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+    .project { min-width: 0; overflow: hidden; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .video-frame { width: 100%; aspect-ratio: 16 / 9; background: #090b0d; position: relative; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .project-body { padding: 24px; }
+    .project-label { font-size: .75rem; letter-spacing: .13em; color: var(--accent); font-weight: 750; margin-bottom: 8px; }
+    .project-body > p { margin-top: 12px; }
+    .metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 19px 0; }
+    .metric { padding: 12px; background: var(--surface-2); border-radius: 9px; }
+    .metric small { display: block; color: var(--muted); }
+    .metric strong { display: block; font-size: 1rem; }
+    .project-body .text-link { display: inline-block; margin-top: 20px; }
+    /* ===== 06. 照片畫廊：固定 4:3 網格，照片等比例填滿外框（超出部分裁切） ===== */
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .gallery-card { display: flex; flex-direction: column; width: 100%; margin: 0; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); }
+    .photo-button { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; flex: none; padding: 0; border: 0; background: var(--surface-2); overflow: hidden; }
+    .photo-button img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .photo-button:hover .zoom, .photo-button:focus-visible .zoom { background: var(--accent); color: var(--on-accent); }
+    .zoom { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; background: #111b; font-size: 1.4rem; }
+    .photo-fallback { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 16px; color: var(--muted); font-size: .85rem; letter-spacing: .04em; }
+    [hidden] { display: none !important; }
+    figcaption { padding: 15px 17px 18px; }
+    figcaption h3 { font-size: 1rem; }
+    figcaption p { margin-top: 5px; color: var(--muted); font-size: .88rem; }
+    /* 原生 dialog：支援 ESC、焦點管理、左右換圖 */
+    .lightbox { width: min(960px, calc(100% - 24px)); max-height: 92dvh; overflow: auto; padding: 14px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 16px; }
+    .lightbox::backdrop { background: #000d; backdrop-filter: blur(5px); }
+    .lightbox-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 12px; }
+    .lightbox-image { display: block; width: auto; height: auto; max-width: 100%; max-height: 66vh; max-height: 66dvh; margin-inline: auto; object-fit: contain; border-radius: 9px; }
+    .lightbox-bottom { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 12px; }
+    .lightbox-bottom .icon-btn { flex-shrink: 0; }
+    .lightbox-description { text-align: center; color: var(--muted); font-size: .9rem; }
+    /* ===== 07. 聯繫方式 ===== */
+    .contact-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px,5vw,48px); }
+    .contact-panel h2 { margin-bottom: 15px; }
+    .contact-panel .btn { margin-top: 25px; }
+    .contact-list { display: grid; gap: 0; align-content: center; }
+    .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+    .contact-row:last-child { border: 0; }
+    .contact-row span:first-child { color: var(--muted); }
+    .contact-row a, .contact-row .pending { text-align: right; overflow-wrap: anywhere; font-size: .9rem; }
+    .contact-row a:hover { color: var(--accent); }
+    .pending { color: var(--muted); }
+    .footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .85rem; }
+    .footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    /* 淺色交錯區塊與柔和卡片層次 */
+    #videos, #contact { background: var(--section-alt); }
+    .contact-panel { box-shadow: var(--shadow); }
+    .gallery-card { transition: transform .25s, box-shadow .25s; }
+    .gallery-card:hover { transform: translateY(-3px); }
+    /* ===== 08. RWD 手機與平板 ===== */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,.8fr); gap: 25px; }
+      .hero-art-inner { min-height: 240px; padding: 16px; }
+      .nav-links { gap: 15px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      :root { --header: 64px; }
+      .container { width: calc(100% - 32px); }
+      .section { padding-block: 56px; }
+      .section-heading { display: block; }
+      .section-heading > p { margin-top: 12px; }
+      .menu-btn { display: grid; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 12px 16px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+      .nav-links.is-open { display: grid; gap: 4px; }
+      .nav-links a { padding: 10px 12px; border-radius: 8px; }
+      .nav-links a:hover { background: var(--surface); }
+      .hero-grid, .about-grid, .video-grid, .contact-panel { grid-template-columns: minmax(0,1fr); }
+      .hero-art { max-width: 380px; width: 100%; margin: 10px auto 0; transform: none; }
+      .hero-art-inner { min-height: 220px; aspect-ratio: 4 / 3; }
+      .panel, .project-body { padding: 20px; }
+      .gallery { gap: 14px; }
+      figcaption { padding: 12px; }
+    }
+    /* 手機單欄，所有縮圖維持相同 4:3 外框。 */
+    @media (max-width: 600px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 360px) { .skills { grid-template-columns: 1fr; } .hero-actions .btn { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="header">
+    <nav class="nav container" aria-label="主要導覽">
+      <a href="#home" class="brand"><span class="brand-mark" aria-hidden="true">P.</span><span>PORTFOLIO</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">首頁</a><a href="#about">關於我</a><a href="#videos">影音作品</a><a href="#gallery">攝影作品</a><a href="#contact">聯繫我</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切換為深色模式" title="切換深淺色模式"><span id="themeIcon" aria-hidden="true">☾</span></button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="開啟選單" aria-controls="navLinks" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <!-- ===== 首頁：修改名字與個人簡介 ===== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Creative portfolio / 影音 × 行銷 × 視覺</p>
+          <h1 id="hero-title">影音行銷與<span>視覺創作者</span></h1>
+          <p class="hero-name">你好，我是 <span data-person-name>你的名字</span>。</p>
+          <p class="intro">從企劃發想、腳本撰寫到影像剪輯，我希望透過有目的、有故事的內容，將品牌訊息轉化為能與觀眾產生連結的視覺體驗。</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#videos">觀看作品 <span aria-hidden="true">↘</span></a><a class="btn btn-secondary" href="#contact">聯繫我</a></div>
+        </div>
+        <!-- 裝飾使用內嵌 SVG，不需要額外下載任何素材 -->
+        <div class="hero-art" aria-hidden="true"><div class="hero-art-inner">
+          <div class="art-top"><span>VISUAL STORYTELLING</span><span>● REC</span></div>
+          <svg class="art-icon" viewBox="0 0 280 150" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="23" width="230" height="105" rx="10" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M38 47V35h12m180 0h12v12M38 104v12h12m180 0h12v-12" stroke="currentColor" stroke-width="2"/><circle cx="140" cy="75" r="38" stroke="currentColor" stroke-width="1.5"/><circle cx="140" cy="75" r="48" stroke="currentColor" stroke-dasharray="3 7" opacity=".5"/><path d="m132 57 26 18-26 18z" fill="currentColor"/><path d="M12 75h16m224 0h16M140 7v14m0 108v14" stroke="currentColor" opacity=".65"/></svg>
+          <div><div class="art-title">Create.<br>Connect.</div><div class="art-bottom"><span>IDEA → IMPACT</span><span>01 / 01</span></div></div>
+        </div></div>
+      </div>
+    </section>
+    <!-- ===== 關於我：請依真實經歷與熟悉工具修改 ===== -->
+    <section class="section" id="about" aria-labelledby="about-title"><div class="container">
+      <div class="section-heading"><div><p class="eyebrow">01 / About me</p><h2 id="about-title">關於我</h2></div><p>結合內容企劃與視覺表達，從創意到實際執行。</p></div>
+      <div class="about-grid">
+        <article class="panel"><h3>我的背景與職涯方向</h3><p class="muted">我是影音行銷班結訓學員，致力於影音企劃、影片剪輯、數位行銷及社群影音內容創作。希望將課程所學應用於品牌溝通與實際專案。</p><p class="muted">我重視內容的受眾、敘事節奏、視覺一致性與行銷目標，並期待在工作中持續精進製作與數據分析能力。</p><p><strong>求職方向：</strong> 影音企劃 / 影片剪輯 / 數位行銷 / 社群影音運營</p></article>
+        <article class="panel"><h3>核心技能與學習方向</h3><div class="skills"><div class="skill"><span>01</span>影音剪輯與後製</div><div class="skill"><span>02</span>企劃與腳本撰寫</div><div class="skill"><span>03</span>社群內容行銷</div><div class="skill"><span>04</span>文案與內容策略</div><div class="skill"><span>05</span>攝影與構圖</div><div class="skill"><span>06</span>成效數據分析</div></div>
+          <h3>軟體與工具</h3><p class="muted" style="font-size:.85rem;margin-bottom:10px">以下為示例，請保留實際使用或學習過的工具。</p><div class="tags"><span class="tag">Premiere Pro</span><span class="tag">Final Cut Pro</span><span class="tag">DaVinci Resolve</span><span class="tag">Photoshop</span><span class="tag">After Effects</span><span class="tag">Canva</span><span class="tag">YouTube Studio</span></div>
+        </article>
+      </div>
+    </div></section>
+    <!-- ===== 影音作品：替換 iframe 的影片 ID、標題、說明及真實成效 ===== -->
+    <section class="section" id="videos" aria-labelledby="video-title"><div class="container">
+      <div class="section-heading"><div><p class="eyebrow">02 / Video projects</p><h2 id="video-title">影音作品集</h2></div><p>以影片呈現故事，並從受眾需求與行銷目標思考內容設計。</p></div>
+      <div class="video-grid">
+        <article class="project">
+          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/78j5Mc5z-Rs" title="影音作品 01 YouTube 影片" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <div class="project-body"><p class="project-label">PROJECT 01</p><h3>影音作品 01｜請填入正式片名</h3><p class="muted"><strong>行銷亮點（待補）：</strong> 建議說明目標受眾、影片目的、開場吸引力及敘事策略，以及自己負責的工作。</p><div class="metrics"><div class="metric"><small>觀看次數</small><strong>待填寫</strong></div><div class="metric"><small>平均觀看比例</small><strong>待填寫</strong></div></div><div class="tags"><span class="tag">使用工具：待填寫</span><span class="tag">負責項目：待填寫</span></div><a class="text-link" href="https://youtu.be/78j5Mc5z-Rs" target="_blank" rel="noopener noreferrer">前往 YouTube 觀看 ↗</a></div>
+        </article>
+        <article class="project">
+          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/TE9QP2C0oW0" title="影音作品 02 YouTube 影片" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <div class="project-body"><p class="project-label">PROJECT 02</p><h3>影音作品 02｜請填入正式片名</h3><p class="muted"><strong>行銷亮點（待補）：</strong> 建議說明內容定位、剪輯節奏、視覺設計、發布策略或預期引導的觀眾行動。</p><div class="metrics"><div class="metric"><small>曝光次數</small><strong>待填寫</strong></div><div class="metric"><small>曝光點閱率</small><strong>待填寫</strong></div></div><div class="tags"><span class="tag">使用工具：待填寫</span><span class="tag">負責項目：待填寫</span></div><a class="text-link" href="https://youtu.be/TE9QP2C0oW0" target="_blank" rel="noopener noreferrer">前往 YouTube 觀看 ↗</a></div>
+        </article>
+      </div>
+    </div></section>
+    <!-- ===== 畫廊：十張照片由下方 galleryData 產生 ===== -->
+    <section class="section" id="gallery" aria-labelledby="gallery-title"><div class="container">
+      <div class="section-heading"><div><p class="eyebrow">03 / Photography &amp; graphics</p><h2 id="gallery-title">攝影與平面作品</h2></div><p>透過構圖、光線、色彩與視覺設計，探索不同的影像表達方式。照片以統一比例滿版呈現；點擊圖片可查看未裁切的完整大圖。</p></div>
+      <div class="gallery" id="galleryGrid"></div>
+      <noscript><p>請啟用 JavaScript 以瀏覽攝影畫廊。</p></noscript>
+    </div></section>
+    <!-- ===== 聯繫區：在下方 profile 物件填寫聯絡資訊 ===== -->
+    <section class="section" id="contact" aria-labelledby="contact-title"><div class="container"><div class="contact-panel">
+      <div><p class="eyebrow">04 / Get in touch</p><h2 id="contact-title">一起創造有影響力的內容。</h2><p class="muted">目前尋找影音企劃、影片剪輯、數位行銷及社群影音相關職位。歡迎與我聯繫，交流工作機會及合作想法。</p><a class="btn btn-primary" id="emailButton" href="#contact-details">寄信給我 <span aria-hidden="true">↗</span></a></div>
+      <div class="contact-list" id="contact-details"><div class="contact-row"><span>Email</span><a id="emailLink" hidden></a><span class="pending" id="emailPending">待填寫</span></div><div class="contact-row"><span>Phone</span><a id="phoneLink" hidden></a><span class="pending" id="phonePending">待填寫</span></div><div class="contact-row"><span>LinkedIn</span><a id="linkedinLink" target="_blank" rel="noopener noreferrer" hidden>個人頁面 ↗</a><span class="pending" id="linkedinPending">待填寫</span></div><div class="contact-row"><span>YouTube</span><a id="youtubeLink" target="_blank" rel="noopener noreferrer" hidden>頻道連結 ↗</a><span class="pending" id="youtubePending">待填寫</span></div><div class="contact-row"><span>GitHub</span><a id="githubLink" target="_blank" rel="noopener noreferrer" hidden>個人頁面 ↗</a><span class="pending" id="githubPending">待填寫</span></div></div>
+    </div></div></section>
+  </main>
+  <footer class="footer"><div class="container"><span>© <span id="year">2026</span> <span data-person-name>你的名字</span> · Creative Portfolio</span><a href="#home">回到頂端 ↑</a></div></footer>
+  <!-- 照片放大視窗 -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle"><div class="lightbox-top"><div><h3 id="lightboxTitle">作品</h3><p class="muted" id="photoCounter"></p></div><button class="icon-btn" id="closeLightbox" type="button" aria-label="關閉大圖" autofocus>✕</button></div><img class="lightbox-image" id="lightboxImage" alt=""><p id="lightboxError" class="muted" hidden>找不到圖片，請確認 images 資料夾與檔名。</p><div class="lightbox-bottom"><button class="icon-btn" id="prevPhoto" type="button" aria-label="上一張">←</button><p class="lightbox-description" id="lightboxDescription" aria-live="polite"></p><button class="icon-btn" id="nextPhoto" type="button" aria-label="下一張">→</button></div></dialog>
+  <script>
+    'use strict';
+    /* ===== A. 個人資訊：只需修改這裡，空白欄位不會產生假連結 ===== */
+    const profile = {
+      name: '你的名字',
+      email: '',       // 例如 'yourname@example.com'
+      phone: '',       // 例如 '+886912345678'
+      linkedin: '',    // 例如 'https://www.linkedin.com/in/yourname/'
+      youtube: '',     // 例如 'https://www.youtube.com/@yourname'
+      github: ''       // 例如 'https://github.com/yourname'
+    };
+    document.querySelectorAll('[data-person-name]').forEach(el => el.textContent = profile.name);
+    document.title = `影音行銷與視覺創作者｜${profile.name}`;
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function setContact(key, href, label) {
+      if (!href) return;
+      const link = document.getElementById(key + 'Link');
+      link.href = href;
+      if (label) link.textContent = label;
+      link.hidden = false;
+      document.getElementById(key + 'Pending').hidden = true;
+    }
+    if (profile.email.trim()) {
+      setContact('email', 'mailto:' + profile.email.trim(), profile.email.trim());
+      document.getElementById('emailButton').href = 'mailto:' + profile.email.trim() + '?subject=' + encodeURIComponent('作品集合作與工作機會');
+    } else {
+      document.getElementById('emailButton').textContent = '查看聯絡資訊';
+    }
+    if (profile.phone.trim()) setContact('phone', 'tel:' + profile.phone.replace(/[^+\d]/g, ''), profile.phone);
+    ['linkedin','youtube','github'].forEach(key => {
+      try { const url = new URL(profile[key]); if (url.protocol === 'https:' || url.protocol === 'http:') setContact(key, url.href); } catch (_) { /* 未填寫或網址無效時保留提示 */ }
+    });
+    /* ===== B. 深色/淺色模式：記住訪客偏好 ===== */
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const isLight = theme === 'light';
+      document.getElementById('themeIcon').textContent = isLight ? '☾' : '☀';
+      themeToggle.setAttribute('aria-label', isLight ? '切換為深色模式' : '切換為淺色模式');
+      document.querySelector('meta[name="theme-color"]').content = isLight ? '#fbfcfe' : '#111b24';
+    }
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('portfolio-theme-bright-v2'); } catch (_) {}
+    applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem('portfolio-theme-bright-v2', next); } catch (_) {}
+    });
+    /* ===== C. 手機導覽選單 ===== */
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    function setMenu(open) {
+      navLinks.classList.toggle('is-open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+    }
+    menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('is-open')));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('click', event => { if (!event.target.closest('.nav')) setMenu(false); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && navLinks.classList.contains('is-open')) { setMenu(false); menuToggle.focus(); } });
+    window.matchMedia('(max-width: 700px)').addEventListener('change', () => setMenu(false));
+    /* ===== D. 照片資料：替換每張照片的 title、description、alt =====
+       檔名與資料夾大小寫必須一致。未提供實際照片，以下文字為待修改欄位。 */
+    const galleryData = [
+      { file: 'photo01.jpg', title: '視覺作品 01', description: '待補：作品主題與創作概念。', alt: '視覺作品 01' },
+      { file: 'photo02.jpg', title: '視覺作品 02', description: '待補：構圖與視覺安排。', alt: '視覺作品 02' },
+      { file: 'photo03.jpg', title: '視覺作品 03', description: '待補：光線與氛圍設計。', alt: '視覺作品 03' },
+      { file: 'photo04.jpg', title: '視覺作品 04', description: '待補：色彩與影像表達。', alt: '視覺作品 04' },
+      { file: 'photo05.jpg', title: '視覺作品 05', description: '待補：拍攝對象與內容定位。', alt: '視覺作品 05' },
+      { file: 'photo06.jpg', title: '視覺作品 06', description: '待補：視覺風格與拍攝手法。', alt: '視覺作品 06' },
+      { file: 'photo07.jpg', title: '視覺作品 07', description: '待補：創作目的與表現方式。', alt: '視覺作品 07' },
+      { file: 'photo08.jpg', title: '視覺作品 08', description: '待補：影像細節與後製概念。', alt: '視覺作品 08' },
+      { file: 'photo09.jpg', title: '視覺作品 09', description: '待補：設計思考與作品亮點。', alt: '視覺作品 09' },
+      { file: 'photo10.jpg', title: '視覺作品 10', description: '待補：主題、成果與心得。', alt: '視覺作品 10' }
+    ];
+    const gallery = document.getElementById('galleryGrid');
+    const photoButtons = [];
+    const imagePath = file => './images/' + file; // GitHub Pages 相對路徑
+    galleryData.forEach((photo, index) => {
+      const figure = document.createElement('figure'); figure.className = 'gallery-card';
+      const button = document.createElement('button'); button.className = 'photo-button'; button.type = 'button'; button.setAttribute('aria-label', '放大 ' + photo.title); button.setAttribute('aria-haspopup', 'dialog');
+      const img = document.createElement('img'); img.alt = photo.alt; img.decoding = 'async'; img.loading = 'lazy'; // 固定比例外框，避免照片載入時造成版面跳動
+      const fallback = document.createElement('span'); fallback.className = 'photo-fallback'; fallback.textContent = photo.file + '｜尚未載入'; fallback.hidden = true;
+      img.addEventListener('error', () => { img.hidden = true; fallback.hidden = false; });
+      img.src = imagePath(photo.file);
+      const zoom = document.createElement('span'); zoom.className = 'zoom'; zoom.textContent = '+'; zoom.setAttribute('aria-hidden','true');
+      button.append(img, fallback, zoom);
+      const caption = document.createElement('figcaption'); const title = document.createElement('h3'); title.textContent = photo.title; const desc = document.createElement('p'); desc.textContent = photo.description;
+      caption.append(title, desc); figure.append(button, caption); gallery.append(figure); photoButtons.push(button);
+      button.addEventListener('click', () => openPhoto(index));
+    });
+    /* ===== E. Lightbox：大圖、上一張/下一張、鍵盤、點擊外側關閉 ===== */
+    const lightbox = document.getElementById('lightbox');
+    const largeImage = document.getElementById('lightboxImage');
+    const lightboxError = document.getElementById('lightboxError');
+    let currentPhoto = 0;
+    let opener = null;
+    function showPhoto(index) {
+      currentPhoto = (index + galleryData.length) % galleryData.length;
+      const photo = galleryData[currentPhoto];
+      largeImage.hidden = false; lightboxError.hidden = true;
+      largeImage.alt = photo.alt; largeImage.src = imagePath(photo.file);
+      document.getElementById('lightboxTitle').textContent = photo.title;
+      document.getElementById('photoCounter').textContent = `${currentPhoto + 1} / ${galleryData.length}`;
+      document.getElementById('lightboxDescription').textContent = photo.description;
+    }
+    largeImage.addEventListener('error', () => { largeImage.hidden = true; lightboxError.hidden = false; });
+    function openPhoto(index) {
+      opener = photoButtons[index]; showPhoto(index); lightbox.showModal(); document.body.style.overflow = 'hidden';
+    }
+    document.getElementById('closeLightbox').addEventListener('click', () => lightbox.close());
+    document.getElementById('prevPhoto').addEventListener('click', () => showPhoto(currentPhoto - 1));
+    document.getElementById('nextPhoto').addEventListener('click', () => showPhoto(currentPhoto + 1));
+    lightbox.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); showPhoto(currentPhoto - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); showPhoto(currentPhoto + 1); }
+    });
+    lightbox.addEventListener('click', event => {
+      if (event.target !== lightbox) return;
+      const rect = lightbox.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) lightbox.close();
+    });
+    lightbox.addEventListener('close', () => { document.body.style.overflow = ''; if (opener) opener.focus({preventScroll:true}); });
+  </script>
+</body>
+</html>
